@@ -1,14 +1,16 @@
-# STRADA · Passo Sera
+# DRIVE ARENA X · Passo Sera
 
-**[Play Strada in your browser](https://strada-passo-sera.lexn8.chatgpt.site/)** · [Quick start](#development) · [Film notes](FILMS.md) · [MIT license](LICENSE)
+**Drive Arena X** · [Quick start](#development) · [Film notes](FILMS.md) · [MIT license](LICENSE)
 
-[![Verona Corsa 6S driving through the forest in Strada](media/Strada.png)](https://strada-passo-sera.lexn8.chatgpt.site/)
+The official Drive Arena X website is not online yet, so there is no external play link here. Start the game locally with the [quick start](#development) below, or open the offline file described under [First drive](#first-drive).
+
+![Verona Corsa 6S driving through the forest in Drive Arena X](media/Strada.png)
 
 One continuous mountain road, 24 km (14.9 mi) from Lago di Sera to the lighthouse at Punta Stella. You can explore at your own pace, run a timed point-to-point drive with a ghost, or race five other cars. The solo game runs locally in the browser. The AI drivers use the same driving simulation. The online edition also has an invitation-only [private drive](#private-drive) for two people.
 
 ## First drive
 
-Open the link above or double-click `play/Strada.html` in the offline edition. A current desktop browser with WebGL 2, graphics acceleration and gzip decompression is recommended. The first launch loads the landscape and compiles shaders. The gallery of nine in-game photographs closes as soon as the first frame is ready.
+Double-click `play/Strada.html` in the offline edition, or open the local address printed by Vite after the quick start below. A current desktop browser with WebGL 2, graphics acceleration and gzip decompression is recommended. The first launch loads the landscape and compiles shaders. The gallery of nine in-game photographs closes as soon as the first frame is ready.
 
 Press **W** to set off. Browser audio starts with an input. Press **Esc** for **Change car**, **Route**, **Photo mode**, **Controls**, **Settings**, **Road race** and **Time trial**. Race and trial rules limit some actions after launch.
 
@@ -34,7 +36,7 @@ A standard gamepad uses the left stick for steering, triggers for braking and ac
 
 ### Private drive
 
-The public site is open for solo driving. A private host pass unlocks one invitation at a time. Anyone with the pass can act as the host, so keep the original file and its QR code private.
+The hosted edition is open for solo driving. A private host pass unlocks one invitation at a time. Anyone with the pass can act as the host, so keep the original file and its QR code private.
 
 1. The host opens the pass on their own computer or scans its QR code with their phone. Choose a car and a starting region, then select **Create invitation**.
 2. Share only the new invitation link or 12-character code with the other driver. That driver can open the link, scan the new QR code, or choose **Pause → Private drive** and enter the code. Select a car and **Request to join**.
@@ -55,7 +57,7 @@ The service stores one room record with hashed credentials, connection times, th
 | Falco R | Naturally aspirated V10 | Fast shifts, high revs and a digital race instrument |
 | Strale 82 | Turbocharged V6 | Light, rear-led handling and mechanical instruments |
 
-Paint, wheels and trim are saved per car. New profiles start in mph. Use **Settings → View → Speed & distance** for km/h. The game stores preferences, previous times and a free-drive bookmark in the current browser profile. The public site and the local file can have different saves.
+Paint, wheels and trim are saved per car. New profiles start in mph. Use **Settings → View → Speed & distance** for km/h. The game stores preferences, previous times and a free-drive bookmark in the current browser profile. The hosted edition and the local file can have different saves.
 
 ### Route
 
@@ -124,7 +126,7 @@ node tools/check-duo.mjs --same --code --retina --reload-host --impact
 node tools/check-duo.mjs --relay --reload --impact
 ```
 
-For a separate deployment, serve `dist/` and the Worker in `server/index.js` from the same HTTPS origin. Bind the asset service as `ASSETS` and a D1 database as `DB`. Apply `server/drizzle/0000_private_drive.sql` once. Generate your own private launcher with `node tools/host-access.mjs https://your-site.example`. The command creates `STRADA-Privat.html` in your home directory and prints the digest for the server secret `STRADA_HOST_SHA256`. Keep the launcher outside the repository and deployment. Changing that secret invalidates the old host pass. Existing sessions keep their own seat credentials until closed or expired.
+For a separate deployment, serve `dist/` and the Worker in `server/index.js` from the same HTTPS origin. Bind the asset service as `ASSETS` and a D1 database as `DB`. Apply `server/drizzle/0000_private_drive.sql` once. Generate your own private launcher with `node tools/host-access.mjs https://your-site.example`. The command creates `DriveArenaX-Privat.html` in your home directory and prints the digest for the server secret `STRADA_HOST_SHA256`. Keep the launcher outside the repository and deployment. Changing that secret invalidates the old host pass. Existing sessions keep their own seat credentials until closed or expired.
 
 The shipped Sites deployment uses the same content with an additional lossless geometry packing step. `tools/site-static.mjs` expects a separately initialized Sites checkout. `tools/check-site.mjs` verifies unpacked model and asset hashes against `dist/`. A standard static web server can use the regular `dist/` output directly.
 
@@ -153,3 +155,5 @@ The 40-second trailer uses all three cars, race cameras, a staged guardrail impa
 The game code, original assets, procedural generators and Blender scenes are released under the [MIT license](LICENSE). The two separately licensed film tracks are not bundled. See [FILMS.md](FILMS.md) for the corresponding credits and links.
 
 Three.js and other libraries retain their own licences. The source kit includes [Three.js](THREE-LICENSE.txt) and [QR Code Generator](QR-LICENSE.txt) licence notices. The offline HTML and hosted edition include both notices.
+
+Drive Arena X is a rebrand of the original Strada project. The original MIT copyright notice in [LICENSE](LICENSE) is kept unchanged; a new name does not remove copyright, and the rebrand neither replaces nor relicenses any third-party code, music or asset. Internal identifiers that existing saves, servers and build tools depend on keep their original spelling: the `Strada` application class, the `strada-passo-sera-*` browser storage keys, the `STRADA_HOST_SHA256` server secret, the `strada-packs` geometry registry and the `play/Strada.html` offline build path. The lettering on the start and finish gantry is geometry baked into `public/models/cronometro.bin` by `art/cronometro.py`, so it still reads STRADA until that Blender scene is regenerated.

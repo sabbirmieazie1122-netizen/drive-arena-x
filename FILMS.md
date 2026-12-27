@@ -25,7 +25,7 @@ A 40-second excerpt was edited, filtered, faded and mixed with driving and impac
 'Race The Sun' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 https://www.scottbuckley.com.au/library/race-the-sun/
 https://creativecommons.org/licenses/by/4.0/
-A 30-second excerpt was edited, faded and mixed with the engine and road sounds from Strada.
+A 30-second excerpt was edited, faded and mixed with the engine and road sounds from Drive Arena X.
 ```
 
 [Artist’s track page](https://www.scottbuckley.com.au/library/race-the-sun/)
